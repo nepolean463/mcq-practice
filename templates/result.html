@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Result</h2>
+<p>You scored {{ score }} out of {{ total }}</p>
+<hr>
+{% for q in questions %}
+    <div>
+        <p><b>{{ loop.index }}. {{ q.question_text }}</b></p>
+        {% set correct = q.answer.split(",") %}
+        <p>✅ Correct: {{ correct|join(", ") }}</p>
+        <p>📝 Your Answer: {{ answers[q.id]|join(", ") if answers[q.id] else "Not answered" }}</p>
+    </div>
+{% endfor %}
+<a href="{{ url_for('index') }}">Back to Home</a>
+{% endblock %}
+

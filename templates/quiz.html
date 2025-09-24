@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quiz: {{ subject }}</h2>
+<form method="POST">
+{% for q in questions %}
+    <div class="question">
+        <p><b>{{ loop.index }}. {{ q.question_text }}</b></p>
+        {% if q.image %}
+            <img src="{{ url_for('static', filename='images/' + q.image) }}" width="200">
+        {% endif %}
+        {% set opts = q.options.split(",") %}
+        {% if q.q_type == "single" %}
+            {% for opt in opts %}
+                <input type="radio" name="{{ q.id }}" value="{{ opt }}"> {{ opt }}<br>
+            {% endfor %}
+        {% elif q.q_type == "multiple" %}
+            {% for opt in opts %}
+                <input type="checkbox" name="{{ q.id }}" value="{{ opt }}"> {{ opt }}<br>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endfor %}
+<br>
+<input type="submit" value="Submit">
+</form>
+{% endblock %}
+
